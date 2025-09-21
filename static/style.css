@@ -1,15 +1,80 @@
 body {
-  background-color: wheat;
-  max-width: 600px;
-  margin: auto;
+  background-color: #777777;
+  margin: 0;
+  padding: 0;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
 }
 
-h1 {
+.content {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 2px solid #3498db;
   text-align: center;
 }
-
-form {
+.content h1 {
+  color: #e74c3c;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.content table th, .content table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+.content table th {
+  background-color: #3498db;
+  color: white;
+}
+.content table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+.content table tr:hover {
+  background-color: #f1f1f1;
+}
+.content a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  color: white;
+  background-color: #3498db;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.content a:hover {
+  background-color: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+}
+.content input {
+  padding: 10px;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: calc(100% - 22px);
+  box-sizing: border-box;
+}
+.content #btn_add, .content #btn_edit {
+  padding: 10px 20px;
+  margin-top: 20px;
+  color: white;
+  background-color: #2ecc71;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  max-width: 200px;
+}
+.content #btn_add:hover, .content #btn_edit:hover {
+  background-color: rgb(36.616, 162.384, 89.948);
+}
+.content form {
   display: flex;
-  align-items: center;
-  gap: 10px; /* Adds spacing between elements */
+  align-items: center; /* Vertically centers the items */
+  gap: 10px; /* Adds space between the input and button */
 }/*# sourceMappingURL=style.css.map */
