@@ -41,7 +41,34 @@ def index():
     else:
         tasks = MyTask.query.order_by(MyTask.created).all()
         return render_template("index.html", tasks=tasks)
+    
 
+# Delete an Item
+@app.route("/delete/<int:id>")
+def delete(id: int):
+    task_to_delete = MyTask.query.get_or_404(id)
+    try:
+        db.session.delete(task_to_delete)
+        db.session.commit()
+        return redirect("/")
+    except Exception as e:
+        print(f"ERROR: {e}")
+        return f"ERROR: {e}"
+
+# Update an Item
+@app.route("/update/<int:id>", methods=['GET', 'POST'])
+def update(id: int):
+    task = MyTask.query.get_or_404(id)
+    if request.method == 'POST':
+        task.content = request.form['content']
+        try:
+            db.session.commit()
+            return redirect("/")
+        except Exception as e:
+            print(f"ERROR: {e}")
+            return f"ERROR: {e}"
+    else:
+        return render_template("update.html", task=task)
 
 # Runner and Debugger
 if __name__ == "__main__":
